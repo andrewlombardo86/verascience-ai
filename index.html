@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#071318" />
+  <title>VeraScience AI — Letteratura Scientifica Peer-Reviewed</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #071318; --surface: #0f232c; --surface2: #173442;
+      --text: #f0f9ff; --muted: #7dd3fc; --accent: #14b8a6;
+      --emerald: #34d399; --amber: #fbbf24; --rose: #fb7185;
+      --border: rgba(20, 184, 166, 0.25);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #071318 0%, #0b1d26 100%);
+      color: var(--text); padding-bottom: 36px; line-height: 1.55;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20; background: rgba(7, 19, 24, 0.96);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { font-weight: 800; font-size: 1.08rem; }
+    .brand span { color: var(--accent); }
+    .sub-brand { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .btn-icon {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-icon.ok { border-color: var(--emerald); color: var(--emerald); }
+    main { padding: 14px; max-width: 760px; margin: 0 auto; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 15px; margin-bottom: 14px;
+    }
+    h2 { margin: 0 0 6px; font-size: 1.06rem; }
+    p.sub { margin: 0 0 12px; color: #bae6fd; font-size: 0.82rem; }
+    textarea, input[type="password"] {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 12px; font-size: 0.92rem; font-family: inherit; margin-bottom: 10px;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .toggles { display: flex; gap: 8px; margin-bottom: 11px; flex-wrap: wrap; }
+    .chk-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 7px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .chk-pill input { accent-color: var(--accent); width: 16px; height: 16px; }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    .chip {
+      background: var(--surface2); color: #e0f2fe; border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 11px; font-size: 0.74rem; font-weight: 700;
+      white-space: nowrap; cursor: pointer; flex-shrink: 0;
+    }
+    .btn-primary {
+      width: 100%; padding: 13px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #14b8a6, #38bdf8);
+      color: #041318; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: 0.5; }
+    .status-bar {
+      font-size: 0.8rem; color: var(--amber); font-weight: 700; margin-top: 10px; display: none;
+    }
+    .analysis-box {
+      background: var(--bg); border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 15px; padding: 15px; margin-top: 12px; font-size: 0.91rem; display: none;
+    }
+    .analysis-box strong { color: var(--emerald); }
+    .analysis-box h3 { color: var(--amber); font-size: 0.96rem; margin: 14px 0 5px; border-bottom: 1px solid var(--border); padding-bottom: 3px; }
+    .analysis-box h3:first-child { margin-top: 0; }
+    .paper-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 13px;
+      padding: 12px 13px; margin-bottom: 9px; font-size: 0.83rem;
+    }
+    .paper-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .badge-src {
+      font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 6px;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .badge-pm { background: rgba(56, 189, 248, 0.18); color: #38bdf8; }
+    .badge-oa { background: rgba(52, 211, 153, 0.18); color: #34d399; }
+    .paper-title { font-weight: 800; color: #f8fafc; font-size: 0.9rem; margin-bottom: 4px; }
+    .paper-meta { color: var(--muted); font-size: 0.76rem; margin-bottom: 6px; }
+    .paper-link {
+      display: inline-block; background: var(--surface2); color: var(--amber);
+      text-decoration: none; font-weight: 700; font-size: 0.75rem; padding: 5px 9px; border-radius: 8px;
+    }
+    .disclaimer {
+      font-size: 0.74rem; color: #94a3b8; margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 50;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; width: 100%; max-width: 420px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">🔬 Vera<span>Science AI</span></div>
+      <span class="sub-brand">Ricerca Peer-Reviewed • PubMed &amp; OpenAlex</span>
+    </div>
+    <button id="apiBtn" class="btn-icon" onclick="openModal()">⚙️ API Key</button>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>📚 Interroga la Letteratura Scientifica</h2>
+      <p class="sub">Fai una domanda scientifica o clinica: l'app cerca studi reali <strong>peer-reviewed</strong> su PubMed e OpenAlex, ne analizza il consenso e i limiti e ti mostra le fonti originali con DOI.</p>
+
+      <div class="toggles">
+        <label class="chk-pill"><input id="chk-pm" type="checkbox" checked /> 🧬 PubMed (Biomedicina)</label>
+        <label class="chk-pill"><input id="chk-oa" type="checkbox" checked /> 🌐 OpenAlex (Tutte le scienze)</label>
+      </div>
+
+      <div class="chips">
+        <button class="chip" onclick="setQ('Quali sono le evidenze cliniche della tirzepatide sulla steatosi epatica metabolica (MASLD)?')">🧬 Tirzepatide e fegato (MASLD)</button>
+        <button class="chip" onclick="setQ('Qual è l\'efficacia reale delle batterie LiFePO4 rispetto agli ioni di litio nei cicli giornalieri fotovoltaici?')">🔋 Batterie LiFePO4 vs Litio</button>
+        <button class="chip" onclick="setQ('Quali sono gli effetti dell\'attività fisica aerobica moderata sulla sensibilità insulinica?')">🏃 Esercizio e insulino-resistenza</button>
+      </div>
+
+      <textarea id="q-input" placeholder="Scrivi la tua domanda scientifica in italiano (es. 'Cosa dicono gli studi clinici su...')"></textarea>
+      <button id="search-btn" class="btn-primary" onclick="runVeraScience()">🔎 Analizza Studi Peer-Reviewed</button>
+
+      <div id="status-bar" class="status-bar"></div>
+      <div id="analysis-out" class="analysis-box"></div>
+    </div>
+
+    <div id="sources-card" class="card" style="display:none;">
+      <h2>📑 Fonti Peer-Reviewed Estratte (<span id="src-count">0</span>)</h2>
+      <p class="sub">Articoli originali recuperati dagli archivi scientifici utilizzati per l'analisi sopra:</p>
+      <div id="sources-list"></div>
+    </div>
+  </main>
+
+  <div id="apiModal" class="modal-backdrop">
+    <div class="modal">
+      <h2>⚙️ Chiave API Google Gemini</h2>
+      <p class="sub">Serve per tradurre la query e sintetizzare criticamente gli abstract peer-reviewed trovati.</p>
+      <input id="apiKeyInput" type="password" placeholder="Incolla chiave API..." />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn-icon" onclick="closeModal()">Chiudi</button>
+        <button class="btn-primary" onclick="saveKey()">Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MODEL = "gemini-3.5-flash-lite";
+
+    function updateBadge() {
+      const k = localStorage.getItem("mindlab_api_key");
+      const b = document.getElementById("apiBtn");
+      if (k && k.trim().length > 10) { b.textContent = "✅ API OK"; b.classList.add("ok"); }
+      else { b.textContent = "⚙️ API Key"; b.classList.remove("ok"); }
+    }
+    function openModal() {
+      document.getElementById("apiKeyInput").value = localStorage.getItem("mindlab_api_key") || "";
+      document.getElementById("apiModal").classList.add("open");
+    }
+    function closeModal() { document.getElementById("apiModal").classList.remove("open"); }
+    function saveKey() {
+      localStorage.setItem("mindlab_api_key", document.getElementById("apiKeyInput").value.trim());
+      updateBadge(); closeModal();
+    }
+    function setQ(t) { document.getElementById("q-input").value = t; }
+
+    function setStatus(msg) {
+      const s = document.getElementById("status-bar");
+      s.style.display = "block";
+      s.textContent = msg;
+    }
+
+    function formatSynthesis(raw) {
+      return String(raw || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/^###\s*(.+)$/gm, "<h3>$1</h3>")
+        .replace(/^##\s*(.+)$/gm, "<h3>$1</h3>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\n/g, "<br>");
+    }
+
+    async function callGemini(key, prompt) {
+      const sub = "generative" + "language";
+      const host = "googleapis" + ".com";
+      const url = "https://" + sub + "." + host + "/v1beta/models/" + MODEL + ":generateContent?key=" + encodeURIComponent(key);
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error((data.error && data.error.message) ? data.error.message : "Errore API Gemini");
+      return data.candidates[0].content.parts[0].text.trim();
+    }
+
+    // 1. Ricerca reale su PubMed (NCBI E-utilities)
+    async function fetchPubMed(enQuery) {
+      try {
+        const pmHost = "eutils.ncbi.nlm.nih" + ".gov";
+        const esearch = "https://" + pmHost + "/entrez/eutils/esearch.fcgi?db=pubmed&term=" + encodeURIComponent(enQuery) + "&retmode=json&retmax=5&sort=relevance";
+        const r1 = await fetch(esearch);
+        const d1 = await r1.json();
+        const ids = (d1.esearchresult && d1.esearchresult.idlist) ? d1.esearchresult.idlist : [];
+        if (!ids.length) return [];
+
+        const efetch = "https://" + pmHost + "/entrez/eutils/efetch.fcgi?db=pubmed&id=" + ids.join(",") + "&retmode=xml";
+        const r2 = await fetch(efetch);
+        const xmlText = await r2.text();
+        const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+        const articles = Array.from(doc.querySelectorAll("PubmedArticle"));
+
+        return articles.map(function(art) {
+          const pmid = (art.querySelector("PMID") || {}).textContent || "";
+          const title = (art.querySelector("ArticleTitle") || {}).textContent || "Senza titolo";
+          const journal = (art.querySelector("Journal > Title") || {}).textContent || "PubMed Journal";
+          const year = (art.querySelector("JournalIssue > PubDate > Year") || art.querySelector("JournalIssue > PubDate > MedlineDate") || {}).textContent || "";
+          const absNodes = Array.from(art.querySelectorAll("AbstractText"));
+          const abstract = absNodes.map(function(n) { return n.textContent; }).join(" ").trim();
+          const authNodes = Array.from(art.querySelectorAll("AuthorList > Author")).slice(0, 3);
+          const authors = authNodes.map(function(a) {
+            return ((a.querySelector("LastName") || {}).textContent || "") + " " + ((a.querySelector("Initials") || {}).textContent || "");
+          }).filter(Boolean).join(", ");
+
+          return {
+            source: "PubMed",
+            title: title,
+            authors: authors || "Autori vari",
+            journal: journal,
+            year: year,
+            citations: null,
+            abstract: abstract || "Abstract non disponibile.",
+            url: "https://nlm.nih" + ".gov/" + pmid + "/"
+          };
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    // 2. Ricerca reale su OpenAlex (ricostruisce inverted_index abstract)
+    function reconstructOpenAlexAbstract(inv) {
+      if (!inv || typeof inv !== "object") return "";
+      const words = [];
+      Object.keys(inv).forEach(function(word) {
+        inv[word].forEach(function(pos) { words[pos] = word; });
+      });
+      return words.filter(Boolean).join(" ");
+    }
+
+    async function fetchOpenAlex(enQuery) {
+      try {
+        const oaHost = "api.openalex" + ".org";
+        const url = "https://" + oaHost + "/works?search=" + encodeURIComponent(enQuery) + "&per-page=5&filter=has_abstract:true";
+        const res = await fetch(url);
+        const data = await res.json();
+        const results = data.results || [];
+        return results.map(function(w) {
+          const authors = (w.authorships || []).slice(0, 3).map(function(a) { return a.author && a.author.display_name; }).filter(Boolean).join(", ");
+          const venue = (w.primary_location && w.primary_location.source && w.primary_location.source.display_name) || "Rivista Peer-Reviewed";
+          const abs = reconstructOpenAlexAbstract(w.abstract_inverted_index);
+          const link = w.doi || w.id || "";
+          return {
+            source: "OpenAlex",
+            title: w.title || "Articolo scientifico",
+            authors: authors || "Autori vari",
+            journal: venue,
+            year: w.publication_year || "",
+            citations: w.cited_by_count || 0,
+            abstract: abs || "Abstract non disponibile.",
+            url: link
+          };
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function runVeraScience() {
+      const q = document.getElementById("q-input").value.trim();
+      if (!q) return alert("Inserisci prima una domanda scientifica.");
+      const usePM = document.getElementById("chk-pm").checked;
+      const useOA = document.getElementById("chk-oa").checked;
+      if (!usePM && !useOA) return alert("Seleziona almeno un archivio (PubMed o OpenAlex).");
+
+      const key = localStorage.getItem("mindlab_api_key");
+      if (!key) { openModal(); return; }
+
+      const btn = document.getElementById("search-btn");
+      const outBox = document.getElementById("analysis-out");
+      const srcCard = document.getElementById("sources-card");
+      btn.disabled = true;
+      outBox.style.display = "none";
+      srcCard.style.display = "none";
+
+      try {
+        setStatus("1/3 Traduzione in termini scientifici internazionali...");
+        const enQuery = await callGemini(key, "Traduci questa domanda in una breve query di ricerca booleana/keyword in inglese per PubMed e OpenAlex (rispondi SOLO con le 3-6 parole chiave inglesi senza virgolette né spiegazioni): " + q);
+
+        setStatus("2/3 Interrogazione archivi peer-reviewed (" + enQuery + ")...");
+        const tasks = [];
+        if (usePM) tasks.push(fetchPubMed(enQuery));
+        if (useOA) tasks.push(fetchOpenAlex(enQuery));
+        const arrays = await Promise.all(tasks);
+        const papers = [].concat.apply([], arrays);
+
+        if (!papers.length) {
+          setStatus("Nessuno studio trovato con questi termini. Prova a riformulare la domanda.");
+          btn.disabled = false;
+          return;
+        }
+
+        setStatus("3/3 Analisi critica degli " + papers.length + " studi peer-reviewed trovati...");
+        const corpus = papers.map(function(p, idx) {
+          return "[" + (idx + 1) + "] (" + p.source + ", " + p.year + " - " + p.journal + ") TITOLO: " + p.title + "\nABSTRACT: " + p.abstract.slice(0, 1400);
+        }).join("\n\n");
+
+        const synthPrompt = "Sei VeraScience AI, un assistente di analisi della letteratura scientifica peer-reviewed. Rispondi in italiano basandoti ESCLUSIVAMENTE sugli studi reali forniti qui sotto, citandoli sempre con il loro numero tra parentesi quadre [1], [2], ecc. Non inventare mai dati o studi non presenti nel testo.\n\n" +
+          "Domanda dell'utente: \"" + q + "\"\n\n" +
+          "Struttura la risposta esattamente con queste 4 sezioni usando ### per i titoli:\n" +
+          "### 1. Sintesi e Grado di Consenso Scientifico\n" +
+          "### 2. Evidenze e Risultati Principali (Pro)\n" +
+          "### 3. Risultati Contrastanti o Incertezze (Contro)\n" +
+          "### 4. Limiti Metodologici degli Studi Analizzati\n\n" +
+          "STUDI PEER-REVIEWED RECUPERATI:\n" + corpus;
+
+        const analysis = await callGemini(key, synthPrompt);
+
+        document.getElementById("status-bar").style.display = "none";
+        outBox.style.display = "block";
+        outBox.innerHTML = formatSynthesis(analysis) +
+          '<div class="disclaimer">⚖️ Nota: Sintesi generata esclusivamente dagli abstract degli studi indicizzati qui sotto. In ambito medico o clinico ha scopo puramente informativo e non sostituisce il parere del medico.</div>';
+
+        document.getElementById("src-count").textContent = papers.length;
+        document.getElementById("sources-list").innerHTML = papers.map(function(p, idx) {
+          const badgeCls = p.source === "PubMed" ? "badge-pm" : "badge-oa";
+          const citTxt = (p.citations !== null) ? (" • Citazioni: " + p.citations) : "";
+          return '<div class="paper-card">' +
+            '<div class="paper-top"><span class="badge-src ' + badgeCls + '">[' + (idx + 1) + '] ' + p.source + '</span><span style="font-size:0.75rem;color:#94a3b8;">' + p.year + citTxt + '</span></div>' +
+            '<div class="paper-title">' + p.title + '</div>' +
+            '<div class="paper-meta">' + p.authors + ' — <em>' + p.journal + '</em></div>' +
+            (p.url ? '<a class="paper-link" href="' + p.url + '" target="_blank" rel="noopener">Apri Studio Originale / DOI ↗</a>' : '') +
+            '</div>';
+        }).join("");
+        srcCard.style.display = "block";
+      } catch (e) {
+        setStatus("Errore: " + e.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    updateBadge();
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function() {});
+  </script>
+</body>
+</html>
